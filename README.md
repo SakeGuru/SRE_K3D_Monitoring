@@ -241,5 +241,3 @@ k3d cluster delete monitoring-lab
 - kube-prometheus-stack chart: https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack
 - Prometheus Community Helm repository: https://prometheus-community.github.io/helm-charts
 
-## Team-leader explanation
-“I created a Kubernetes cluster using K3d inside GitHub Codespaces. I used Helm to deploy the kube-prometheus-stack, which includes Prometheus, Grafana, kube-state-metrics, node-exporter and Alertmanager. I explicitly enabled kube-state-metrics in the Helm values, configured replicas for the monitoring workloads, validated the pods and Prometheus scrape target, and accessed Grafana through Codespaces port forwarding to view Kubernetes metrics.”

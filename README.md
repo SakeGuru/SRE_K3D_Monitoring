@@ -10,7 +10,7 @@ Create a K3d Kubernetes cluster in GitHub Codespaces, install the Prometheus Com
 2. Select **Code → Codespaces → Create codespace on main**.
 3. Open the Codespaces terminal.
 4. Capture screenshot `01-codespace-terminal.png`.
-
+![](screenshots/codespace-scrnsht.png)
 ## 2. Check Docker and install tools
 K3d requires a working Docker daemon and kubectl. Run:
 
@@ -35,7 +35,7 @@ Install K3d:
 curl -s https://raw.githubusercontent.com/k3d-io/k3d/main/install.sh | bash
 k3d version
 ```
-
+![](screenshots/k3d-installed.png)
 Install Helm 3 (if missing):
 
 ```bash
@@ -66,12 +66,12 @@ helm search repo prometheus-community/kube-prometheus-stack
 ```
 
 Capture `05-helm-repositories.png`.
-
+![](screenshots/helm-repos.png)
 ## 5. Create monitoring namespace
 ```bash
 kubectl create namespace monitoring
 ```
-
+![](screenshots/kubectlctl-ns-monitoring.png)
 ## 6. Review the values files
 Keep `prometheus-values.yaml` and `grafana-values.yaml` in the repository root. The key setting requested in the task is:
 
@@ -121,13 +121,13 @@ Check the pod and service:
 kubectl get pods -n monitoring | grep kube-state-metrics
 kubectl get svc -n monitoring | grep kube-state-metrics
 ```
-
+![](screenshots/kubectl-getnodes-o-wide.png)
 Check Prometheus targets after opening the Prometheus UI (optional port-forward):
 
 ```bash
 kubectl port-forward -n monitoring svc/monitoring-kube-prometheus-prometheus 9090:9090
 ```
-
+![](screenshots/port-forward.png)
 Open port **9090** in the Codespaces Ports tab. In Prometheus, go to **Status → Targets** and confirm the kube-state-metrics target is **UP**. You can also query:
 
 ```promql
@@ -135,7 +135,7 @@ kube_pod_info
 ```
 
 Capture `08-kube-state-metrics.png`.
-
+![](screenshots/kubestate-metric.png)
 ## 9. Scale monitoring workloads
 The values files configure two replicas for Prometheus, Alertmanager and Grafana. kube-state-metrics is enabled and node-exporter is a DaemonSet (normally one pod per eligible node, so do not scale it like a Deployment).
 
@@ -168,7 +168,7 @@ kubectl get deployments,statefulsets,daemonsets -n monitoring
 ```
 
 Capture `09-pods-running.png`.
-
+![](screenshots/ns-monitoring.png)
 ## 10. Open Grafana in GitHub Codespaces
 In a new terminal tab, run:
 
@@ -180,19 +180,20 @@ In the Codespaces **Ports** tab, find port **3000** and click **Open in Browser*
 
 Login:
 - Username: `admin`
-- Password: `ChangeMe-For-Lab-Only` (from `grafana-values.yaml`)
+- Password: `admin123` (from `grafana-values.yaml`)
 
 For a real/shared environment, replace this lab password and do not commit credentials to Git.
 
 Capture `10-grafana-login.png`.
-
+![](screenshots/grafan-loginpage.png)
 ## 11. Check Grafana dashboards
 1. In Grafana, open **Dashboards → Browse**.
 2. Open an available Kubernetes / Kubernetes Compute Resources dashboard.
 3. Select the Prometheus datasource if prompted.
 4. Confirm panels show node, namespace, pod and workload metrics.
 5. Capture `11-grafana-dashboard.png`.
-
+![](screenshots/grafan-dashboard.png)
+![](screenshots/final-grafan-dashbord.png)
 ## 12. Final validation checklist
 ```bash
 kubectl get nodes
